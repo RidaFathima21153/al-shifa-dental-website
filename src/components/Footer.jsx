@@ -117,7 +117,10 @@ export default function Footer() {
 
         {/* Divider */}
         <div className="border-t border-slate-800/80 pt-8 mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} Al Shifa Dental Care. All rights reserved.</p>
+          <div className="space-y-1 text-center md:text-left">
+            <p>© {new Date().getFullYear()} Al Shifa Dental Care. All rights reserved.</p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-500 font-semibold">Demo website designed by Rida Fathima for presentation purposes.</p>
+          </div>
           <p className="flex items-center gap-1">
             Made with <Heart className="h-3 w-3 text-rose-500 fill-rose-500" /> for perfect smiles.
           </p>

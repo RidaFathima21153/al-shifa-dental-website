@@ -6,9 +6,10 @@ function Counter({ value, suffix = '', duration = 2 }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isNumeric = !isNaN(value) && !isNaN(parseFloat(value));
 
   useEffect(() => {
-    if (isInView) {
+    if (isInView && isNumeric) {
       let start = 0;
       const end = parseInt(value, 10);
       if (start === end) return;
@@ -28,20 +29,20 @@ function Counter({ value, suffix = '', duration = 2 }) {
 
       return () => clearInterval(timer);
     }
-  }, [isInView, value, duration]);
+  }, [isInView, value, duration, isNumeric]);
 
   return (
     <span ref={ref} className="font-display font-bold">
-      {count.toLocaleString()}{suffix}
+      {isNumeric ? `${count.toLocaleString()}${suffix}` : value}
     </span>
   );
 }
 
 export default function About() {
   const stats = [
-    { value: '15000', suffix: '+', label: 'Happy Patients', icon: <Smile className="h-6 w-6 text-blue-600 dark:text-blue-400" /> },
-    { value: '15', suffix: '+', label: 'Years of Experience', icon: <Sparkles className="h-6 w-6 text-cyan-600 dark:text-cyan-400" /> },
-    { value: '24000', suffix: '+', label: 'Treatments Completed', icon: <Heart className="h-6 w-6 text-rose-600 dark:text-rose-400" /> },
+    { value: 'XXX+', suffix: '', label: 'Happy Patients', icon: <Smile className="h-6 w-6 text-blue-600 dark:text-blue-400" /> },
+    { value: 'XX+', suffix: '', label: 'Years of Experience', icon: <Sparkles className="h-6 w-6 text-cyan-600 dark:text-cyan-400" /> },
+    { value: 'XXX+', suffix: '', label: 'Treatments Completed', icon: <Heart className="h-6 w-6 text-rose-600 dark:text-rose-400" /> },
   ];
 
   const whyChooseUs = [
